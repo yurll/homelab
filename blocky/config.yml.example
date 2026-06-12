@@ -1,0 +1,32 @@
+upstreams:
+  groups:
+    default:
+      - 1.1.1.1
+      - 46.182.19.48
+      - 80.241.218.68
+      - tcp-tls:fdns1.dismail.de:853
+      - https://dns.digitale-gesellschaft.ch/dns-query
+
+ports:
+  dns: 53
+  http: 4000
+
+customDNS:
+  mapping:
+    ha.example.com: 192.168.1.50
+    media.example.com: 192.168.1.50
+    request.example.com: 192.168.1.50
+    server.local: 192.168.1.50
+
+caching:
+  minTime: 5m
+  maxTime: 6h
+  prefetching: true
+
+blocking:
+  denylists:
+    ads:
+      - https://raw.githubusercontent.com/StevenBlack/hosts/master/hosts
+  clientGroupsBlock:
+    default:
+      - ads

@@ -1,0 +1,19 @@
+services:
+  jellyfin:
+    image: jellyfin/jellyfin:latest
+    container_name: jellyfin
+
+    restart: unless-stopped
+
+    network_mode: host
+
+    devices:
+      - /dev/dri:/dev/dri
+
+    volumes:
+      - ./config:/config
+      - ./cache:/cache
+      - ./../../movies:/movies
+
+    environment:
+      - TZ=Europe/Madrid

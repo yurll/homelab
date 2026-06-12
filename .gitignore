@@ -1,0 +1,26 @@
+# secrets/configs
+.env
+*.env
+config.yml
+config.yaml
+secrets.yaml
+credentials.json
+*.pem
+*.key
+*.crt
+
+# Runtime data
+**/data/
+**/config/
+**/cache/
+**/logs/
+**/log/
+
+# Nnginx Proxy Manager certs
+**/letsencrypt/
+
+
+# OS/editor
+.DS_Store
+.idea/
+.vscode/
